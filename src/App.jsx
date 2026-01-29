@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { calculateAttacks } from '@/lib/engine';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
-import { Plus, Trash2, Shield, Sword, Gauge, Target, Sparkles, Zap, Flame } from 'lucide-react';
+import { Plus, Trash2, Shield, Sword, Gauge, Target, Sparkles, Zap, Flame, Download, Upload } from 'lucide-react';
 import { DamageChart } from '@/components/DamageChart';
 
 const initialWeapon = {
@@ -43,6 +43,7 @@ function App() {
   const [oathOfMoment, setOathOfMoment] = useState(false);
   const [results, setResults] = useState({ totalExpectedDamage: 0, weaponResults: [] });
   const [isCalculating, setIsCalculating] = useState(false);
+  const fileInputRef = useRef(null);
 
   const performCalculation = () => {
     setIsCalculating(true);
@@ -85,6 +86,37 @@ function App() {
 
   const updateDefender = (updates) => setDefender({ ...defender, ...updates });
 
+  const exportState = () => {
+    const state = { units, defender, oathOfMoment };
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `mathhammer-config-${new Date().toISOString().split('T')[0]}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  const importState = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      try {
+        const state = JSON.parse(event.target.result);
+        if (state.units) setUnits(state.units);
+        if (state.defender) setDefender(state.defender);
+        if (state.oathOfMoment !== undefined) setOathOfMoment(state.oathOfMoment);
+      } catch (err) {
+        alert("Failed to load file. Invalid JSON format.");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = ''; // Reset for next selection
+  };
+
   return (
     <div className="min-h-screen py-8 px-4 md:px-12 max-w-[1600px] mx-auto">
       {/* Header */}
@@ -101,29 +133,41 @@ function App() {
           <p className="text-zinc-500 font-medium pl-14">Tactical Probability Engine • 10th Edition</p>
         </div>
         
-        <div className="flex items-center gap-6 p-4 rounded-2xl glass-card">
-          <div className="flex items-center gap-3 pr-6 border-r border-white/10">
-            <Checkbox 
-              id="oath-global" 
-              checked={oathOfMoment} 
-              onCheckedChange={setOathOfMoment}
-              className="w-5 h-5 border-zinc-700 data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600"
-            />
-            <Label 
-              htmlFor="oath-global" 
-              className={`text-sm font-bold flex items-center gap-2 cursor-pointer transition-colors ${oathOfMoment ? 'text-blue-400' : 'text-zinc-500'}`}
-            >
-              <Target className={`w-4 h-4 ${oathOfMoment ? 'animate-pulse' : ''}`} />
-              Oath of Moment
-            </Label>
+        <div className="flex flex-wrap items-center gap-4">
+          <div className="flex items-center gap-4 bg-white/5 p-2 rounded-xl border border-white/10 mr-2">
+            <input type="file" ref={fileInputRef} onChange={importState} className="hidden" accept=".json" />
+            <Button variant="ghost" size="sm" onClick={() => fileInputRef.current?.click()} className="text-zinc-400 hover:text-white gap-2 h-9 px-3">
+              <Upload className="w-4 h-4" /> Import JSON
+            </Button>
+            <Button variant="ghost" size="sm" onClick={exportState} className="text-zinc-400 hover:text-white gap-2 h-9 px-3">
+              <Download className="w-4 h-4" /> Export JSON
+            </Button>
           </div>
-          <Button 
-            onClick={performCalculation} 
-            className={`h-12 px-8 rounded-xl font-bold bg-white text-black hover:bg-zinc-200 transition-all active:scale-95 shadow-lg shadow-white/5 ${isCalculating ? 'opacity-50' : ''}`}
-          >
-            {isCalculating ? <Sparkles className="w-5 h-5 animate-spin mr-2" /> : <Gauge className="w-5 h-5 mr-2" />}
-            Calculate Results
-          </Button>
+
+          <div className="flex items-center gap-6 p-2 lg:p-4 rounded-2xl glass-card">
+            <div className="flex items-center gap-3 pr-6 border-r border-white/10">
+              <Checkbox
+                id="oath-global"
+                checked={oathOfMoment}
+                onCheckedChange={setOathOfMoment}
+                className="w-5 h-5 border-zinc-700 data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600"
+              />
+              <Label
+                htmlFor="oath-global"
+                className={`text-sm font-bold flex items-center gap-2 cursor-pointer transition-colors ${oathOfMoment ? 'text-blue-400' : 'text-zinc-500'}`}
+              >
+                <Target className={`w-4 h-4 ${oathOfMoment ? 'animate-pulse' : ''}`} />
+                Oath of Moment
+              </Label>
+            </div>
+            <Button
+              onClick={performCalculation}
+              className={`h-12 px-8 rounded-xl font-bold bg-white text-black hover:bg-zinc-200 transition-all active:scale-95 shadow-lg shadow-white/5 ${isCalculating ? 'opacity-50' : ''}`}
+            >
+              {isCalculating ? <Sparkles className="w-5 h-5 animate-spin mr-2" /> : <Gauge className="w-5 h-5 mr-2" />}
+              Calculate Results
+            </Button>
+          </div>
         </div>
       </header>
 

@@ -1,16 +1,54 @@
-# React + Vite
+# MathHammer 40k - Test Antigravity Agent mode
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A premium, high-performance tactical probability engine for **Warhammer 40,000 10th Edition**. This application allows players to simulate complex combat resolutions across multiple units and weapons with real-time statistical feedback and visualizations.
 
-Currently, two official plugins are available:
+![MathHammer 40k UI](https://raw.githubusercontent.com/feri/wh40k/main/preview.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Features
 
-## React Compiler
+- **Multi-Unit Simulation**: Add entire squads with varied weapon profiles targeting a single profile.
+- **10th Edition Special Rules**:
+  - **Lethal Hits**: Automatic wounds on critical hits.
+  - **Sustained Hits (X)**: Extra hits on critical hits.
+  - **Devastating Wounds**: Critical wounds bypass all saves.
+  - **Feel No Pain (X+)**: Post-damage protection simulation.
+  - **Damage Modifiers**: Support for -1 damage and half-damage traits.
+- **Space Marine Special Rules**: Integrated support for **Oath of Moment** (Full Hit Rerolls & +1 to Wound).
+- **Data Visualization**: Real-time bar charts showing damage contribution per weapon.
+- **Save/Load System**: Export and import your unit configurations as JSON files.
+- **Premium Aesthetics**: High-contrast, accessibility-focused dark theme using Shadcn UI and Lucide icons.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+- **Framework**: [React 19](https://react.dev/) + [Vite](https://vitejs.dev/)
+- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
+- **Components**: [Shadcn UI](https://ui.shadcn.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Charts**: [Recharts](https://recharts.org/)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 📦 Getting Started
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/feri/wh40k.git
+   cd wh40k
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
+
+4. **Build for production**:
+   ```bash
+   npm run build
+   ```
+
+## 📜 License
+
+This project is licensed under the [MIT License](LICENSE).
