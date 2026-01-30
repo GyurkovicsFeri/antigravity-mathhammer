@@ -2,7 +2,7 @@
 
 A premium, high-performance tactical probability engine for **Warhammer 40,000 10th Edition**. This application allows players to simulate complex combat resolutions across multiple units and weapons with real-time statistical feedback and visualizations.
 
-![MathHammer 40k UI](https://raw.githubusercontent.com/feri/wh40k/main/preview.png)
+![MathHammer 40k UI](./public/preview.png)
 
 ## 🚀 Features
 
@@ -30,8 +30,8 @@ A premium, high-performance tactical probability engine for **Warhammer 40,000 1
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/feri/wh40k.git
-   cd wh40k
+   git clone git@github.com:GyurkovicsFeri/antigravity-mathhammer.git
+   cd antigravity-mathhammer
    ```
 
 2. **Install dependencies**:
